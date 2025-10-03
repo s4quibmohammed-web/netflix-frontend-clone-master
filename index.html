@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html class="no-js">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Netflix world – Watch TV Shows Online, Watch Movies Online</title>
+    <meta name="description" content="Netflix world – Watch TV Shows Online, Watch Movies Online">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="assets/css/landing-pages.css">
+</head>
+
+<body>
+    <main style="padding: 0px 10px;">
+        <header class="d-flex space-between middle-align">
+            <img src="images/logo.png" height="50px" width="170px" alt="site logo main"></img>
+            <button class="button"><a href="./login.html"> Sign In</a></button>
+        </header>
+        <section id="landing-hero-section" class=" d-flex direction-column flex-center middle-align">
+
+            <h1>Unlimited movies, TV shows, and more.</h1>
+            <h2>Watch anywhere. Cancel anytime.</h2>
+
+            <!-- landing page form start -->
+            <form class="email-form d-flex" id="email-form" method="POST" action="/register.html">
+
+                <h3 class="email-form-title">Ready to watch? Enter your email to create or access your account.</h3>
+                <p id="email-error" style="color: #e50914; font-weight: 600; display: none;">Enter correct email</p>
+
+                <div class="email-form-lockup d-flex">
+
+                    <div>
+                        <input type="email" name="email" class="emailField" id="id_email" value="" tabindex="0"
+                            autocomplete="email" maxlength="50" minlength="5" placeholder="Email address"
+                            onchange="validateEmail()" />
+                        
+                    </div>
+                    <button class="button submit" type="submit" id="submitbutton" tabindex="0" disabled="disabled">
+                        <span class="hero-cta-btn-txt">TRY FOR
+                            ₹&nbsp;199
+                        </span>
+                    </button>
+
+
+                </div>
+                
+            </form>
+            <!--form container end-->
+        </section>
+    </main>
+
+    <script>
+        //function to validate email address on input text change and enable submit button if it's true
+        function validateEmail() {
+            let email = document.getElementById('id_email').value;
+            let re = /\S+@\S+\.\S+/;
+            let result = re.test(email);
+            if (result) {
+                document.getElementById('email-error').style.display = "none";
+                document.getElementById('submitbutton').disabled = false;
+               // document.getElementById("email-form").submit();
+            }
+            else {
+                document.getElementById('email-error').style.display = "block";
+                document.getElementById('submitbutton').disabled = true;
+            }
+        }
+    </script>
+</body>
+
+</html>
